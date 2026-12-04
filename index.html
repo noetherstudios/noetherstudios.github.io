@@ -3,101 +3,301 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noether Studios</title>
+<title>Noether Studios · Apps sencillas para mejorar un poco cada día</title>
+<meta name="description" content="Noether Studios hace apps sencillas para el día a día: Plates (dieta y gym) y CentCare (gastos). Simple apps to get a little better every day.">
+<link rel="canonical" href="https://noetherstudios.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://noetherstudios.app/">
+<meta property="og:title" content="Noether Studios">
+<meta property="og:description" content="Apps sencillas para mejorar un poco cada día: Plates (dieta + gym) y CentCare (gastos).">
+<meta property="og:image" content="https://noetherstudios.app/marca/noether-studios-1024.png">
+<meta name="theme-color" content="#07090F">
 <link rel="icon" href="./logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./marca/noether-studios-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root { --fondo:#0B0F1A; --tarjeta:#141A28; --texto:#E8ECF3; --suave:#9AA3B5; --violeta:#8B5CF6; --verde:#22C55E; }
-@media (prefers-color-scheme: light) {
-  :root { --fondo:#F6F7FB; --tarjeta:#FFFFFF; --texto:#121722; --suave:#5B6475; }
+:root {
+  --fondo: #07090F; --tarjeta: #0F1320; --tarjeta2: #141A2A; --linea: rgba(255,255,255,.07);
+  --texto: #EDF0F7; --suave: #9AA3B8; --tenue: #6B7489;
+  --violeta: #8B5CF6; --azul: #38BDF8; --verde: #22C55E; --rosa: #FB7185;
 }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--fondo); color:var(--texto);
-  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-a { color: var(--violeta); }
-.marca { display:inline-flex; align-items:center; gap:14px; margin-bottom:40px; text-decoration:none; color:inherit; }
-.marca svg { width:44px; height:44px; }
-.marca span { font-weight:700; letter-spacing:.12em; font-size:15px; }
-h1 { font-size: 34px; line-height:1.2; margin: 0 0 8px; }
-h2 { font-size: 21px; margin: 32px 0 6px; }
-p { margin: 0 0 12px; color: var(--texto); }
-em { color: var(--suave); font-style: normal; }
-code { font-size: 14px; }
-.lema { color: var(--suave); font-size: 19px; margin-bottom: 36px; }
-.titulo-grande { font-size: clamp(34px, 7vw, 52px); line-height:1.08; letter-spacing:-.02em; margin:0 0 14px;
-  background: linear-gradient(100deg, #A78BFA, #38BDF8); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.seccion { font-size:13px; font-weight:700; letter-spacing:.14em; color:var(--suave); margin: 8px 0 14px; }
-.apps { display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
-.app { position:relative; overflow:hidden; background:var(--tarjeta); border-radius:24px; padding:22px;
-  border:1px solid rgba(255,255,255,.06); }
-.app::before { content:""; position:absolute; inset:-40% -40% auto auto; width:220px; height:220px; border-radius:50%;
-  background: var(--acento); opacity:.14; filter: blur(30px); }
-.app .cabeza { display:flex; gap:14px; align-items:center; margin-bottom:12px; position:relative; }
-.app img { width:64px; height:64px; border-radius:16px; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
-.app h3 { margin:0; font-size:23px; }
-.app .tipo { display:inline-block; margin-top:4px; font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--acento);
-  background: color-mix(in srgb, var(--acento) 16%, transparent); padding:3px 10px; border-radius:999px; }
-.app p { margin:0 0 6px; color:var(--texto); font-size:16px; position:relative; }
-.app .en { color:var(--suave); font-size:14px; margin-bottom:16px; }
-.app .ligas { display:flex; gap:8px; flex-wrap:wrap; position:relative; }
-.app .ligas a { font-size:14px; font-weight:600; text-decoration:none; color:var(--texto);
-  background: rgba(127,127,127,.14); padding:7px 13px; border-radius:999px; }
-.app .ligas a:hover { background: color-mix(in srgb, var(--acento) 25%, transparent); }
-.app .pronto { margin:14px 0 0; font-size:13px; color:var(--suave); }
-.encabezado-aviso { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
-.encabezado-aviso p { margin:0; }
-.idioma { display:inline-flex; background:var(--tarjeta); border-radius:999px; padding:4px; gap:2px; }
-.idioma a, .idioma span { font-size:14px; font-weight:700; padding:6px 14px; border-radius:999px; text-decoration:none; }
-.idioma a { color:var(--suave); }
-.idioma a:hover { color:var(--texto); }
-.idioma span { background:var(--violeta); color:#fff; }
-footer { margin-top:56px; color:var(--suave); font-size:14px; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--fondo); color: var(--texto); overflow-x: hidden;
+  font: 16px/1.6 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+.envoltura { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Fondo: luces suaves y una rejilla que se desvanece */
+.cielo { position: absolute; inset: 0 0 auto 0; height: 900px; pointer-events: none; z-index: -1; overflow: hidden; }
+.cielo::before, .cielo::after { content: ""; position: absolute; border-radius: 50%; filter: blur(90px); }
+.cielo::before { width: 560px; height: 560px; left: -140px; top: -180px; background: var(--violeta); opacity: .32; }
+.cielo::after { width: 520px; height: 520px; right: -160px; top: 40px; background: var(--azul); opacity: .22; }
+.rejilla { position: absolute; inset: 0; background-image:
+  linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px);
+  background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%); }
+
+/* Barra */
+.barra { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(7,9,15,.6); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.barra.con-linea { border-bottom-color: var(--linea); }
+.barra .envoltura { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.marca { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+.marca svg { width: 36px; height: 36px; }
+.marca span { font-weight: 800; letter-spacing: .14em; font-size: 13px; }
+.menu { display: flex; gap: 6px; align-items: center; }
+.menu a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--suave); padding: 8px 14px; border-radius: 999px; }
+.menu a:hover { color: var(--texto); background: rgba(255,255,255,.05); }
+.menu .boton-chico { color: var(--texto); border: 1px solid var(--linea); }
+
+/* Portada */
+.portada { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; padding: 72px 24px 40px; }
+.etiqueta { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--suave);
+  border: 1px solid var(--linea); background: rgba(255,255,255,.03); padding: 6px 14px 6px 10px; border-radius: 999px; margin-bottom: 26px; }
+.etiqueta i { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 4px rgba(34,197,94,.18); }
+h1 { font-size: clamp(42px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -.028em; word-spacing: .06em; font-weight: 800; margin: 0 0 22px; }
+h1 span { background: linear-gradient(100deg, #A78BFA 10%, #60A5FA 55%, #38BDF8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lema { font-size: 19px; color: var(--suave); max-width: 470px; margin: 0 0 6px; }
+.lema-en { font-size: 15px; color: var(--tenue); margin: 0 0 34px; }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+.boton { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px;
+  padding: 13px 22px; border-radius: 14px; transition: transform .15s, box-shadow .15s, background .15s; }
+.boton:hover { transform: translateY(-1px); }
+.boton.principal { background: linear-gradient(100deg, var(--violeta), #6366F1); color: #fff; box-shadow: 0 10px 30px -10px rgba(139,92,246,.7); }
+.boton.secundario { background: rgba(255,255,255,.05); border: 1px solid var(--linea); color: var(--texto); }
+.boton.secundario:hover { background: rgba(255,255,255,.09); }
+
+/* Teléfonos en abanico */
+.telefonos { position: relative; height: 540px; }
+.telefonos img { position: absolute; width: 250px; border-radius: 28px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.8), 0 0 0 1px var(--linea);
+  top: 50%; left: 50%; }
+.telefonos img:nth-child(1) { transform: translate(-112%, -46%) rotate(-9deg); opacity: .85; }
+.telefonos img:nth-child(2) { transform: translate(-50%, -52%); z-index: 2; }
+.telefonos img:nth-child(3) { transform: translate(12%, -46%) rotate(9deg); opacity: .85; }
+
+/* Secciones */
+section { padding: 72px 0; }
+#contacto { padding-top: 24px; }
+.titulo-seccion { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; flex-wrap: wrap; }
+.titulo-seccion small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--tenue); margin-bottom: 10px; }
+h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.1; margin: 0; }
+.titulo-seccion p { color: var(--suave); margin: 0; max-width: 380px; }
+
+/* Tarjetas de app */
+.app { position: relative; overflow: hidden; background: linear-gradient(180deg, var(--tarjeta2), var(--tarjeta));
+  border: 1px solid var(--linea); border-radius: 32px; padding: 36px; margin-bottom: 20px; scroll-margin-top: 90px; }
+.app::before { content: ""; position: absolute; width: 480px; height: 480px; border-radius: 50%; right: -160px; top: -220px;
+  background: var(--acento); opacity: .13; filter: blur(70px); pointer-events: none; }
+.app-plates { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 36px; align-items: center; }
+.cabeza { display: flex; gap: 16px; align-items: center; margin-bottom: 18px; }
+.cabeza img { width: 68px; height: 68px; border-radius: 18px; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+.cabeza h3 { margin: 0; font-size: 28px; letter-spacing: -.02em; line-height: 1.2; }
+.tipo { display: inline-block; margin-top: 4px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 15%, transparent); padding: 4px 10px; border-radius: 999px; }
+.app .desc { font-size: 18px; margin: 0 0 6px; position: relative; }
+.app .desc-en { color: var(--tenue); font-size: 14px; margin: 0 0 20px; position: relative; }
+.puntos { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; position: relative; }
+.puntos li { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 15px; }
+.puntos li::before { content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%;
+  background: color-mix(in srgb, var(--acento) 22%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.estado { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--acento); margin: 0 0 18px; position: relative; }
+.estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+.ligas { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
+.ligas a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--suave); background: rgba(255,255,255,.05);
+  border: 1px solid var(--linea); padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; }
+.ligas a:hover { color: var(--texto); background: color-mix(in srgb, var(--acento) 18%, transparent); }
+
+/* Tira de capturas */
+.tira { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; position: relative;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.15) transparent; mask-image: linear-gradient(90deg, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.tira img { width: 210px; flex: none; border-radius: 22px; scroll-snap-align: start; box-shadow: 0 0 0 1px var(--linea); }
+
+/* CentCare */
+.app-centcare { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.moneda { position: relative; display: grid; place-items: center; min-height: 300px; }
+.moneda img { width: 170px; height: 170px; border-radius: 42px; box-shadow: 0 30px 80px -20px rgba(251,113,133,.55); position: relative; z-index: 1; }
+.moneda::before, .moneda::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(251,113,133,.18); }
+.moneda::before { width: 260px; height: 260px; }
+.moneda::after { width: 360px; height: 360px; border-color: rgba(251,113,133,.09); }
+
+/* Contacto */
+.contacto { text-align: center; border: 1px solid var(--linea); border-radius: 32px; padding: 56px 24px;
+  background: radial-gradient(ellipse at top, rgba(139,92,246,.16), transparent 70%), var(--tarjeta); }
+.contacto h2 { margin-bottom: 12px; }
+.contacto p { color: var(--suave); margin: 0 auto 26px; max-width: 460px; }
+
+footer { padding: 40px 0 56px; color: var(--tenue); font-size: 14px; }
+footer .envoltura { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
+footer a { text-decoration: none; color: var(--suave); }
+footer a:hover { color: var(--texto); }
+
+/* Aparecer al bajar */
+.aparece { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 900px) {
+  .portada { grid-template-columns: 1fr; padding-top: 48px; }
+  .telefonos { height: 440px; }
+  .telefonos img { width: 200px; }
+  .app-plates, .app-centcare { grid-template-columns: 1fr; }
+  .moneda { min-height: 240px; order: -1; }
+  .moneda::after { width: 300px; height: 300px; }
+}
+@media (max-width: 560px) {
+  .menu a:not(.boton-chico) { display: none; }
+  .app { padding: 26px 22px; border-radius: 26px; }
+  .telefonos { height: 360px; }
+  .telefonos img { width: 160px; border-radius: 20px; }
+  .tira img { width: 170px; }
+  section { padding: 52px 0; }
+  .moneda { display: none; }
+}
 </style>
 </head>
-<body><main>
-<header><a class="marca" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Noether Studios">
-  <rect width="100" height="100" rx="22" fill="#0B0F1A"/>
-  <rect x="26" y="24" width="13" height="52" rx="6.5" fill="#8B5CF6"/>
-  <rect x="61" y="24" width="13" height="52" rx="6.5" fill="#38BDF8"/>
-  <path d="M 32.5 30.5 L 50 50" stroke="#8B5CF6" stroke-width="13" stroke-linecap="round"/>
-  <path d="M 50 50 L 67.5 69.5" stroke="#38BDF8" stroke-width="13" stroke-linecap="butt"/>
-  <path d="M 32.5 30.5 L 50 50" stroke="#8B5CF6" stroke-width="13" stroke-linecap="butt"/>
-  <circle cx="67.5" cy="69.5" r="6.5" fill="#38BDF8"/>
-  <line x1="44.34" y1="55.08" x2="55.66" y2="44.92" stroke="#0B0F1A" stroke-width="2.5"/>
-</svg><span>NOETHER STUDIOS</span></a></header>
+<body>
+<div class="cielo"><div class="rejilla"></div></div>
 
-<h1 class="titulo-grande">Apps sencillas para mejorar un poco cada día.</h1>
-<p class="lema">Simple apps to get a little better every day.</p>
-<p class="seccion">NUESTRAS APPS · OUR APPS</p>
-<div class="apps">
-  <article class="app" style="--acento:#22C55E">
-    <div class="cabeza">
-      <img src="plates/icon.png" alt="Ícono de Plates">
-      <div><h3>Plates</h3><span class="tipo">DIETA + GYM</span></div>
+<header class="barra" id="barra">
+  <div class="envoltura">
+    <a class="marca" href="./" aria-label="Noether Studios, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+      <rect width="100" height="100" rx="22" fill="#0B0F1A"/>
+      <rect x="26" y="24" width="13" height="52" rx="6.5" fill="#8B5CF6"/>
+      <rect x="61" y="24" width="13" height="52" rx="6.5" fill="#38BDF8"/>
+      <path d="M 32.5 30.5 L 50 50" stroke="#8B5CF6" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 50 50 L 67.5 69.5" stroke="#38BDF8" stroke-width="13" stroke-linecap="butt"/>
+      <path d="M 32.5 30.5 L 50 50" stroke="#8B5CF6" stroke-width="13" stroke-linecap="butt"/>
+      <circle cx="67.5" cy="69.5" r="6.5" fill="#38BDF8"/>
+      <line x1="44.34" y1="55.08" x2="55.66" y2="44.92" stroke="#0B0F1A" stroke-width="2.5"/>
+    </svg><span>NOETHER STUDIOS</span></a>
+    <nav class="menu">
+      <a href="#plates">Plates</a>
+      <a href="#centcare">CentCare</a>
+      <a class="boton-chico" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="envoltura portada">
+    <div>
+      <span class="etiqueta"><i></i>Estudio de apps · App studio</span>
+      <h1>Apps sencillas para <span>mejorar un poco</span> cada día.</h1>
+      <p class="lema">Apps claras para las cosas de todos los días: lo que comes, cómo entrenas y en qué gastas.</p>
+      <p class="lema-en">Simple apps to get a little better every day.</p>
+      <div class="acciones">
+        <a class="boton principal" href="#apps">Conoce las apps</a>
+        <a class="boton secundario" href="mailto:contacto@noetherstudios.app">Escríbenos</a>
+      </div>
     </div>
-    <p>Cuenta calorías y macros, entrena con rutinas guiadas y mira tu progreso.</p>
-    <p class="en">Track calories and macros, train with guided workouts and watch your progress.</p>
-    <div class="ligas">
-      <a href="plates/privacidad/">Aviso de privacidad</a>
-      <a href="plates/privacy/">Privacy policy</a>
-      <a href="plates/terminos/">Condiciones</a>
-      <a href="plates/borrar-cuenta/">Borrar cuenta</a>
+    <div class="telefonos" aria-hidden="true">
+      <img src="plates/capturas/02-gym.webp" alt="" width="540" height="960">
+      <img src="plates/capturas/01-dieta.webp" alt="" width="540" height="960" fetchpriority="high">
+      <img src="plates/capturas/06-progreso.webp" alt="" width="540" height="960">
     </div>
-    <p class="pronto">Próximamente en Google Play · Coming soon to Google Play</p>
-  </article>
-  <article class="app" style="--acento:#FB7185">
-    <div class="cabeza">
-      <img src="centcare/icon.png" alt="Ícono de CentCare">
-      <div><h3>CentCare</h3><span class="tipo">GASTOS</span></div>
+  </div>
+
+  <section id="apps">
+    <div class="envoltura">
+      <div class="titulo-seccion aparece">
+        <div><small>NUESTRAS APPS · OUR APPS</small><h2>Hechas para usarse diario.</h2></div>
+        <p>Sin pantallas de más ni pasos de más: abres, anotas y sigues con tu día.</p>
+      </div>
+
+      <article class="app app-plates aparece" id="plates" style="--acento:#22C55E">
+        <div>
+          <div class="cabeza">
+            <img src="plates/icon.png" alt="Ícono de Plates" width="68" height="68">
+            <div><h3>Plates</h3><span class="tipo">DIETA + GYM</span></div>
+          </div>
+          <p class="desc">Cuenta calorías y macros, entrena con rutinas guiadas y mira tu progreso.</p>
+          <p class="desc-en">Track calories and macros, train with guided workouts and watch your progress.</p>
+          <ul class="puntos">
+            <li>Escanea, busca o repite tus comidas</li>
+            <li>Rutinas guiadas y tus récords</li>
+            <li>Tu progreso semana a semana</li>
+          </ul>
+          <p class="estado">Próximamente en Google Play · Coming soon</p>
+          <div class="ligas">
+            <a href="plates/privacidad/">Aviso de privacidad</a>
+            <a href="plates/privacy/">Privacy policy</a>
+            <a href="plates/terminos/">Condiciones</a>
+            <a href="plates/borrar-cuenta/">Borrar cuenta</a>
+          </div>
+        </div>
+        <div class="tira" tabindex="0" aria-label="Capturas de Plates">
+          <img src="plates/capturas/01-dieta.webp" alt="Plates: cuenta calorías y macros" width="540" height="960" loading="lazy">
+          <img src="plates/capturas/02-gym.webp" alt="Plates: el gym" width="540" height="960" loading="lazy">
+          <img src="plates/capturas/03-rutina.webp" alt="Plates: rutinas guiadas" width="540" height="960" loading="lazy">
+          <img src="plates/capturas/05-musculos.webp" alt="Plates: tu mapa muscular" width="540" height="960" loading="lazy">
+          <img src="plates/capturas/06-progreso.webp" alt="Plates: tu progreso" width="540" height="960" loading="lazy">
+        </div>
+      </article>
+
+      <article class="app app-centcare aparece" id="centcare" style="--acento:#FB7185">
+        <div>
+          <div class="cabeza">
+            <img src="centcare/icon.png" alt="Ícono de CentCare" width="68" height="68">
+            <div><h3>CentCare</h3><span class="tipo">GASTOS</span></div>
+          </div>
+          <p class="desc">Tus gastos en efectivo y tarjeta, con límite semanal y alertas. Cuida cada centavo.</p>
+          <p class="desc-en">Your cash and card spending, with a weekly limit and alerts. Mind every cent.</p>
+          <ul class="puntos">
+            <li>Efectivo y tarjeta en un solo lugar</li>
+            <li>Límite semanal para no pasarte</li>
+            <li>Alertas para que sepas cómo vas</li>
+          </ul>
+          <p class="estado">Próximamente en Google Play · Coming soon</p>
+          <div class="ligas">
+            <a href="centcare/privacidad/">Aviso de privacidad</a>
+            <a href="centcare/privacy/">Privacy policy</a>
+          </div>
+        </div>
+        <div class="moneda" aria-hidden="true"><img src="centcare/icon.png" alt="" width="170" height="170" loading="lazy"></div>
+      </article>
     </div>
-    <p>Tus gastos en efectivo y tarjeta, con límite semanal y alertas. Cuida cada centavo.</p>
-    <p class="en">Your cash and card spending, with a weekly limit and alerts. Mind every cent.</p>
-    <div class="ligas">
-      <a href="centcare/privacidad/">Aviso de privacidad</a>
-      <a href="centcare/privacy/">Privacy policy</a>
+  </section>
+
+  <section id="contacto">
+    <div class="envoltura">
+      <div class="contacto aparece">
+        <h2>¿Dudas, ideas o algo que no funciona?</h2>
+        <p>Escríbenos y te contestamos. Questions, ideas or bugs? Drop us a line.</p>
+        <a class="boton principal" href="mailto:contacto@noetherstudios.app">contacto@noetherstudios.app</a>
+      </div>
     </div>
-    <p class="pronto">Próximamente en Google Play · Coming soon to Google Play</p>
-  </article>
-</div>
-<footer>© 2026 Noether Studios · <a href="mailto:contacto@noetherstudios.app">contacto@noetherstudios.app</a></footer>
-</main></body></html>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>© <span id="anio">2026</span> Noether Studios</span>
+    <nav>
+      <a href="plates/privacidad/">Plates · Privacidad</a>
+      <a href="plates/terminos/">Plates · Condiciones</a>
+      <a href="centcare/privacidad/">CentCare · Privacidad</a>
+      <a href="mailto:contacto@noetherstudios.app">Contacto</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  const barra = document.getElementById('barra');
+  addEventListener('scroll', () => barra.classList.toggle('con-linea', scrollY > 8), { passive: true });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.aparece').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.aparece').forEach((el) => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
