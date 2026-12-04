@@ -78,7 +78,8 @@ h1 span { background: linear-gradient(100deg, #A78BFA 10%, #60A5FA 55%, #38BDF8)
   top: 50%; left: 50%; }
 .telefonos img:nth-child(1) { transform: translate(-112%, -46%) rotate(-9deg); opacity: .85; }
 .telefonos img:nth-child(2) { transform: translate(-50%, -52%); z-index: 2; }
-.telefonos img:nth-child(3) { transform: translate(12%, -46%) rotate(9deg); opacity: .85; }
+.telefonos img:nth-child(3) { transform: translate(14%, -46%) rotate(9deg); opacity: .9; }
+.telefonos img.marco { border: 7px solid #1B2030; border-radius: 30px; width: 236px; }
 
 /* Secciones */
 section { padding: 72px 0; }
@@ -148,6 +149,7 @@ footer a:hover { color: var(--texto); }
   .portada { grid-template-columns: 1fr; padding-top: 48px; }
   .telefonos { height: 440px; }
   .telefonos img { width: 200px; }
+  .telefonos img.marco { width: 190px; }
   .app-plates, .app-centcare { grid-template-columns: 1fr; }
   .moneda { min-height: 240px; order: -1; }
   .moneda::after { width: 300px; height: 300px; }
@@ -157,6 +159,7 @@ footer a:hover { color: var(--texto); }
   .app { padding: 26px 22px; border-radius: 26px; }
   .telefonos { height: 360px; }
   .telefonos img { width: 160px; border-radius: 20px; }
+  .telefonos img.marco { width: 152px; border-width: 5px; border-radius: 22px; }
   .tira img { width: 170px; }
   .tira.pantallas img { width: 165px; }
   section { padding: 52px 0; }
@@ -202,7 +205,7 @@ footer a:hover { color: var(--texto); }
     <div class="telefonos" aria-hidden="true">
       <img src="plates/capturas/02-gym.webp" alt="" width="540" height="960">
       <img src="plates/capturas/01-dieta.webp" alt="" width="540" height="960" fetchpriority="high">
-      <img src="plates/capturas/06-progreso.webp" alt="" width="540" height="960">
+      <img class="marco" src="centcare/capturas/01-semana.webp" alt="" width="540" height="1099">
     </div>
   </div>
 
