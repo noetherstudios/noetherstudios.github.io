@@ -108,10 +108,20 @@ h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -.025em; line-height: 1.
   background: color-mix(in srgb, var(--acento) 22%, transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
 .estado { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--acento); margin: 0 0 18px; position: relative; }
 .estado::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
-.ligas { display: flex; gap: 8px; flex-wrap: wrap; position: relative; }
-.ligas a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--suave); background: rgba(255,255,255,.05);
-  border: 1px solid var(--linea); padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; }
+/* Ligas legales: cuadrícula de 2 columnas, todas del mismo tamaño y alineadas con los botones de las tiendas */
+.ligas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: 360px; position: relative; }
+.ligas a { font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; white-space: nowrap; color: var(--suave);
+  background: rgba(255,255,255,.05); border: 1px solid var(--linea); padding: 8px 12px; border-radius: 999px; transition: color .15s, background .15s; }
 .ligas a:hover { color: var(--texto); background: color-mix(in srgb, var(--acento) 18%, transparent); }
+
+/* Botones de las tiendas (la insignia oficial de Google trae su propio margen transparente) */
+.tiendas { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: -6px 0 22px -6px; position: relative; }
+.tiendas a { display: block; border-radius: 12px; transition: transform .15s; }
+.tiendas a:hover { transform: translateY(-1px); }
+.tiendas img { height: 62px; width: auto; }
+.tiendas .pronto { display: inline-flex; flex-direction: column; justify-content: center; height: 46px; padding: 0 16px;
+  border-radius: 10px; border: 1px dashed rgba(255,255,255,.2); color: var(--suave); font-size: 12px; font-weight: 600; line-height: 1.3; }
+.tiendas .pronto b { color: var(--texto); font-size: 15px; font-weight: 700; }
 
 /* Tira de capturas */
 .tira { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 14px; position: relative;
@@ -229,9 +239,15 @@ footer a:hover { color: var(--texto); }
             <li>Rutinas guiadas y tus récords</li>
             <li>Tu progreso semana a semana</li>
           </ul>
-          <p class="estado">Próximamente en Google Play · Coming soon</p>
+          <p class="estado">Ya disponible, gratis · Available now</p>
+          <div class="tiendas">
+            <a href="https://play.google.com/store/apps/details?id=com.noetherstudios.plates" target="_blank" rel="noopener">
+              <img src="tiendas/google-play-es.png" alt="Disponible en Google Play" width="646" height="250">
+            </a>
+            <span class="pronto"><b>iPhone</b>Muy pronto en la App Store</span>
+          </div>
           <div class="ligas">
-            <a href="plates/privacidad/">Aviso de privacidad</a>
+            <a href="plates/privacidad/">Privacidad</a>
             <a href="plates/privacy/">Privacy policy</a>
             <a href="plates/terminos/">Condiciones</a>
             <a href="plates/borrar-cuenta/">Borrar cuenta</a>
@@ -264,7 +280,7 @@ footer a:hover { color: var(--texto); }
           </ul>
           <p class="estado">Próximamente en Google Play · Coming soon</p>
           <div class="ligas">
-            <a href="centcare/privacidad/">Aviso de privacidad</a>
+            <a href="centcare/privacidad/">Privacidad</a>
             <a href="centcare/privacy/">Privacy policy</a>
           </div>
         </div>
